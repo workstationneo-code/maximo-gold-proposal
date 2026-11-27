@@ -61,3 +61,5 @@
 .submit-success,.submit-error{grid-column:1/-1;text-align:center;font-size:11px;line-height:1.7}
 .submit-success{color:#a8c49b}.submit-error{color:#e6a18f}
 @media(max-width:700px){.care-grid{grid-template-columns:1fr}.care-card{padding:24px}.care-card>p{min-height:0}.selection-panel{padding:22px 17px;margin-bottom:50px}.selection-summary{grid-template-columns:1fr}.selection-form{grid-template-columns:1fr}.selection-form label:first-child{grid-column:auto}.selection-form .gold-button{grid-column:auto;width:100%}}
+
+.care-price strong{font-size:19px;font-weight:600;color:#e5cb8d}.care-price>span{font-size:10px;color:#b7a57f}.care-previous-price{display:block;margin-top:6px;color:#a79b88;text-decoration:line-through;font-size:10px}
