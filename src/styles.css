@@ -186,3 +186,21 @@
  .price-card,.care-card,.vision-tile,.transformation-grid article,.payment-milestones article{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
  .selection-panel{box-shadow:none}
 }
+
+
+.reveal-section{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s ease}
+.reveal-section.is-visible{opacity:1;transform:none}
+.spotlight-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.spotlight-tabs button{padding:11px 18px;border:1px solid #c6b58f;background:transparent;color:#554a37;font-size:10px;cursor:pointer}
+.spotlight-tabs button.active{background:#211e18;border-color:#211e18;color:#e8d4a5}
+.spotlight-content{display:grid;grid-template-columns:.8fr 1.2fr;gap:25px;align-items:center;padding:30px;background:#211e18;color:#eee4d1;border:1px solid #b99a5b}
+.spotlight-content>div small{font:9px 'DM Sans';letter-spacing:2px;color:#c6a45e}
+.spotlight-content h3{font:30px 'Playfair Display','Cairo';margin:12px 0}
+.spotlight-content>div strong{font-size:21px;color:#dfc27d}
+.spotlight-content ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.spotlight-content li{display:flex;gap:8px;align-items:flex-start;color:#d2c6b1;font-size:10px;line-height:1.7}
+.spotlight-content li svg{color:#c6a45e;flex:none}
+.spotlight-content>.gold-button{grid-column:1/-1;justify-self:start}
+.package-spotlight{background:#e7dece}
+@media(max-width:700px){.spotlight-content{grid-template-columns:1fr;padding:20px}.spotlight-content ul{grid-template-columns:1fr}.spotlight-content>.gold-button{width:100%}}
+@media(prefers-reduced-motion:reduce){.reveal-section{opacity:1;transform:none;transition:none}}
