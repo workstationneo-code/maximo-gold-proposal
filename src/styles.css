@@ -245,3 +245,31 @@
 @keyframes welcomeOut{to{opacity:0;transform:translateY(-12px)}}
 @media(max-width:650px){.boutique-scene{padding:8px 0 50px}.boutique-facade{padding:8px 8px 0}.boutique-cornice{height:60px;gap:10px;letter-spacing:2px}.boutique-cornice b{font-size:17px;letter-spacing:2px}.boutique-frame{height:250px;grid-template-columns:.7fr 1.25fr .7fr;gap:5px;padding:6px}.boutique-showcase small{font-size:6px;letter-spacing:1px}.showcase-ring,.showcase-gem{font-size:35px}.door-leaf{background:repeating-linear-gradient(90deg,#211b12 0 10px,#302516 11px 12px,#17130e 13px 22px)}.boutique-welcome{margin-top:18px}.intro-bottom{bottom:16px}}
 @media(prefers-reduced-motion:reduce){.door-leaf,.opening .boutique-facade,.opening .boutique-welcome{transition:none!important;animation-duration:.01ms!important}}
+
+/* MAXIMO GOLD real facade details */
+.real-storefront{padding:0 13px 13px!important;background:linear-gradient(90deg,#8e7447,#e2cc91 8%,#907342 20%,#ddc68a 50%,#806237 82%,#e0ca91)!important;clip-path:none!important;overflow:visible;box-shadow:0 35px 100px #000b,0 0 0 1px #f4dfad88!important}
+.store-wood-wall{height:clamp(100px,15vw,150px);display:grid;place-items:center;position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,#4b2e18 0 8px,#6b4526 9px 12px,#3b2415 13px 17px,#754c2b 18px 22px);border-bottom:5px solid #24190f;box-shadow:inset 0 -15px 25px #130c0888}
+.store-wood-wall:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#f1d19a22,transparent 45%,#160d0877)}
+.store-main-sign{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,25px);width:100%;padding:10px}
+.store-main-sign strong{font:700 clamp(24px,5vw,54px)/1 'DM Sans',sans-serif;letter-spacing:clamp(2px,.7vw,8px);color:#fff8e9;text-shadow:0 0 10px #fff9,0 0 25px #fff8,0 4px 8px #000b}
+.store-main-sign strong i{font-style:normal}.store-crest{width:clamp(42px,6vw,66px);height:clamp(48px,6.5vw,72px);display:grid;place-items:center;position:relative;color:#f3d17c;font-size:clamp(25px,4vw,39px);text-shadow:0 0 12px #f6d98b;filter:drop-shadow(0 2px 5px #000)}
+.store-crest b{position:absolute;top:48%;font:700 clamp(14px,2vw,22px) 'Playfair Display';color:#fff0c2}
+.store-frieze{height:clamp(35px,5vw,54px);display:flex;align-items:center;justify-content:space-around;gap:8px;padding:0 8px;background:repeating-linear-gradient(90deg,#c7b18a,#e8d9b9 12px,#b8a079 24px);border-block:3px solid #8d744a;color:#80643b;font-size:clamp(16px,2.4vw,27px)}
+.store-frieze i{height:18px;width:18px;border:2px solid #92764b;transform:rotate(45deg);flex:none}
+.store-pediment{position:relative;width:44%;min-width:190px;height:clamp(72px,10vw,105px);margin:-1px auto 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#f2d68f;background:linear-gradient(145deg,#24201a,#090908 55%,#282116);clip-path:polygon(0 100%,0 39%,50% 0,100% 39%,100% 100%);text-shadow:0 0 10px #e4c47c77}
+.pediment-crest{font:clamp(18px,2.7vw,27px) 'Playfair Display';padding-top:10px}.store-pediment strong{font:700 clamp(9px,1.5vw,15px) 'DM Sans';letter-spacing:2px;color:#fff4d9}
+.store-alarm{height:13px;display:grid;place-items:center;background:linear-gradient(90deg,#ad9365,#e2d1ae,#ad9365)}.store-alarm i{width:18px;height:10px;border-radius:4px 4px 1px 1px;background:linear-gradient(90deg,#e8e7df 0 50%,#b82c24 50%);box-shadow:0 0 9px #f44}
+.store-window-row{height:clamp(245px,34vw,350px)!important;grid-template-columns:1fr 1.02fr 1fr!important;gap:7px!important;padding:7px!important;background:linear-gradient(90deg,#342719,#d1b77b 50%,#382a1b)!important}
+.store-window-row .boutique-showcase{background:linear-gradient(180deg,#2a2118,#5d4425 55%,#17130e);border:5px solid #bca16c;box-shadow:inset 0 0 0 2px #e3cc96}
+.store-window-row .boutique-showcase:before{content:"";position:absolute;inset:8px;border:1px solid #e6ce9677}.store-window-row .boutique-showcase>span{font-size:clamp(22px,3vw,35px);color:#e9cf8b}.store-window-row .boutique-showcase small{color:#e4d0a6}
+.store-window-row .showcase-ring,.store-window-row .showcase-gem{font-size:clamp(34px,5vw,56px);margin:5px 0;text-shadow:0 0 20px #f2d58b}
+.store-case{position:absolute;bottom:12px;left:10%;right:10%;height:22%;display:flex;align-items:center;justify-content:space-evenly;background:linear-gradient(180deg,#e6d8b255,#1b1712cc);border:1px solid #d9bd7c88}
+.store-case i{width:17%;height:40%;border:1px solid #e4cf9a;border-radius:50%;background:#e7d4a344;box-shadow:0 0 8px #f5d88a66}
+.store-window-row .boutique-entry{border:5px solid #c7a96d;background:#090806;box-shadow:0 0 0 2px #392a18,inset 0 0 20px #000}
+.store-window-row .door-interior{background:radial-gradient(ellipse at 50% 28%,#fff7d9 0%,#dfb85e 17%,#805526 48%,#1b1209 100%);overflow:hidden}
+.inside-chandelier{position:absolute;top:5%;font-size:clamp(24px,4vw,40px);color:#fff0bb;text-shadow:0 0 20px #fff1b8}.door-interior>span{position:absolute;bottom:20%;font:10px 'DM Sans';letter-spacing:4px;color:#ffe8ae}
+.store-window-row .door-leaf{background:repeating-linear-gradient(90deg,#4b3823 0 5px,#6a4d2e 6px 8px,#382719 9px 13px);border:1px solid #e1c17b;box-shadow:inset 0 0 0 5px #e1c17b33,inset 0 0 30px #000}
+.store-window-row .door-mark{font-size:clamp(26px,4vw,46px);color:#e9d18d;text-shadow:0 0 12px #d9b96e88}
+.store-window-row .door-left i,.store-window-row .door-right i{width:5px;height:36px;border-radius:5px;background:linear-gradient(90deg,#76572a,#f4d88f,#8b6937);box-shadow:0 0 8px #f0d28a}
+.store-walkway-roof{height:15px;margin:0 -13px;display:flex;justify-content:space-around;background:repeating-linear-gradient(90deg,#9d9b92 0 3px,#c6c4bb 4px 8px,#77766f 9px 10px);border-top:3px solid #6e6b63;box-shadow:0 8px 12px #0008}.store-walkway-roof i{height:100%;width:1px;background:#55544e}
+@media(max-width:650px){.real-storefront{padding:0 7px 7px!important}.store-main-sign{gap:6px}.store-main-sign strong{letter-spacing:1px}.store-frieze{gap:4px;padding:0 3px}.store-frieze i{width:10px;height:10px}.store-pediment{min-width:145px;width:55%}.store-window-row{height:240px!important;gap:4px!important;padding:4px!important}.store-window-row .boutique-showcase{border-width:3px}.store-case{bottom:7px}.store-walkway-roof{margin:0 -7px}}
