@@ -36,6 +36,7 @@ const photos = [
 function App(){
  const [lang,setLang]=useState('ar'), [entered,setEntered]=useState(false), [menu,setMenu]=useState(false), [active,setActive]=useState(0);
  const [selectedPackage,setSelectedPackage]=useState(-1), [selectedCare,setSelectedCare]=useState(-1), [showCareModal,setShowCareModal]=useState(false), [clientName,setClientName]=useState(''), [clientEmail,setClientEmail]=useState(''), [clientPhone,setClientPhone]=useState(''), [sending,setSending]=useState(false), [submitState,setSubmitState]=useState('');
+ const [presentationMode,setPresentationMode]=useState(false), [assistantNeed,setAssistantNeed]=useState('balanced'), [previewDevice,setPreviewDevice]=useState('desktop'), [faqOpen,setFaqOpen]=useState(-1), [customAddons,setCustomAddons]=useState([]);
  const t=copy[lang], rtl=lang==='ar';
  useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=rtl?'rtl':'ltr';},[lang,rtl]);
  useEffect(()=>{const nodes=document.querySelectorAll('.section-pad');if(!('IntersectionObserver' in window))return;const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.08});nodes.forEach(node=>{node.classList.add('reveal-section');observer.observe(node);});return()=>observer.disconnect();},[]);
