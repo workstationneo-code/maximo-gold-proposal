@@ -18,7 +18,7 @@ export default async function handler(req, res) {
     return res.status(503).json({ error: "Email notifications are not configured yet." });
   }
 
-  const { name, email, phone, developmentPackage, developmentPrice, carePlan, careFeatures, language } = req.body || {};
+  const { name, email, phone, developmentPackage, developmentPrice, carePlan, carePrice, careBilling, carePreviousPrice, careFeatures, language } = req.body || {};
   if (![name, email, phone, developmentPackage, carePlan].every((value) => typeof value === "string" && value.trim())) {
     return res.status(400).json({ error: "Please complete all required fields and choose both packages." });
   }
@@ -31,6 +31,11 @@ export default async function handler(req, res) {
   const safePhone = escapeHtml(phone.trim());
   const safeDevelopment = escapeHtml(developmentPackage.trim());
   const safeCare = escapeHtml(carePlan.trim());
+  const careAmount = Number(carePrice);
+  const safeCarePrice = Number.isFinite(careAmount) ? careAmount.toLocaleString("en-US") + " EGP" : "As quoted";
+  const safeCareBilling = escapeHtml(careBilling || "As agreed");
+  const previousCareAmount = Number(carePreviousPrice);
+  const safePreviousCarePrice = Number.isFinite(previousCareAmount) && previousCareAmount > 0 ? previousCareAmount.toLocaleString("en-US") + " EGP" : "";
   const price = Number(developmentPrice);
   const safePrice = Number.isFinite(price) ? price.toLocaleString("en-US") + " EGP" : "As quoted";
   const features = Array.isArray(careFeatures)
@@ -48,7 +53,7 @@ export default async function handler(req, res) {
         <h2 style="font-size:16px;color:#98783d">Client details</h2>
         <p><b>Name:</b> ${safeName}<br><b>Email:</b> ${safeEmail}<br><b>Phone:</b> ${safePhone}</p>
         <h2 style="font-size:16px;color:#98783d">Selected packages</h2>
-        <p><b>Website package:</b> ${safeDevelopment}<br><b>Development fee:</b> ${safePrice}<br><b>Mandatory care plan:</b> ${safeCare}</p>
+        <p><b>Website package:</b> ${safeDevelopment}<br><b>Development fee:</b> ${safePrice}<br><b>Mandatory care plan:</b> ${safeCare}<br><b>Care plan fee:</b> ${safeCarePrice} / ${safeCareBilling}${safePreviousCarePrice ? "<br><b>Previous care price:</b> " + safePreviousCarePrice : ""}</p>
         <h3 style="font-size:14px">Care plan scope</h3>
         <ul>${features}</ul>
         <p style="font-size:12px;color:#786f61">Language selected on proposal: ${escapeHtml(language || "unknown")}</p>
