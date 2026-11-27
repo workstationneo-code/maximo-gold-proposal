@@ -49,19 +49,22 @@ function App(){
    <div className="intro-grain"/>
    <div className="boutique-scene">
     <div className="boutique-glow"/>
-    <div className="boutique-facade">
-     <div className="boutique-cornice"><span>✦</span><b>MAXIMO <i>GOLD</i></b><span>✦</span></div>
-     <div className="boutique-frame">
-      <div className="boutique-showcase showcase-left"><span>MG</span><small>FINE JEWELLERY</small><div className="showcase-ring">◇</div></div>
+    <div className="boutique-facade real-storefront">
+     <div className="store-wood-wall"><div className="store-main-sign"><span className="store-crest">♛<b>M</b></span><strong>MAXIMO <i>GOLD</i></strong></div></div>
+     <div className="store-frieze"><span>✺</span><i/><span>❖</span><i/><span>✺</span><i/><span>❖</span><i/><span>✺</span></div>
+     <div className="store-pediment"><div className="pediment-crest">♛ M</div><strong>MAXIMO GOLD</strong></div>
+     <div className="store-alarm"><i/></div>
+     <div className="boutique-frame store-window-row">
+      <div className="boutique-showcase showcase-left"><span>♛</span><small>FINE JEWELLERY</small><div className="showcase-ring">◇</div><div className="store-case"><i/><i/><i/></div></div>
       <div className="boutique-entry">
-       <div className="door-interior"><div className="door-light"/></div>
+       <div className="door-interior"><div className="door-light"/><div className="inside-chandelier">✧</div><span>WELCOME</span></div>
        <div className="door-leaf door-left"><span className="door-mark">M</span><i/></div>
        <div className="door-leaf door-right"><span className="door-mark">G</span><i/></div>
        <div className="door-threshold"/>
       </div>
-      <div className="boutique-showcase showcase-right"><span>✧</span><small>TIMELESS ELEGANCE</small><div className="showcase-gem">◇</div></div>
+      <div className="boutique-showcase showcase-right"><span>✧</span><small>TIMELESS ELEGANCE</small><div className="showcase-gem">◇</div><div className="store-case"><i/><i/><i/></div></div>
      </div>
-     <div className="boutique-base"/>
+     <div className="store-walkway-roof"><i/><i/><i/><i/><i/><i/></div><div className="boutique-base"/>
     </div>
     <div className="boutique-welcome">
      <p className="intro-welcome">{t.intro}</p><p className="intro-sign">{t.introSub} <b>VELTRIX</b></p>
