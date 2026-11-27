@@ -204,3 +204,44 @@
 .package-spotlight{background:#e7dece}
 @media(max-width:700px){.spotlight-content{grid-template-columns:1fr;padding:20px}.spotlight-content ul{grid-template-columns:1fr}.spotlight-content>.gold-button{width:100%}}
 @media(prefers-reduced-motion:reduce){.reveal-section{opacity:1;transform:none;transition:none}}
+
+
+/* MAXIMO GOLD boutique entrance — cinematic double-door reveal */
+.intro-screen{background:radial-gradient(ellipse at 50% 42%,#4b3b22 0%,#17140f 48%,#0d0c0a 100%);overflow:hidden;perspective:1500px}
+.intro-screen:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#08070688,transparent 38%,#08070699);pointer-events:none}
+.boutique-scene{position:relative;z-index:1;width:min(920px,94vw);display:flex;flex-direction:column;align-items:center;padding:22px 0 58px;animation:rise 1s .15s both}
+.boutique-glow{position:absolute;width:75%;height:48%;top:22%;background:#d7b66b26;filter:blur(70px);border-radius:50%;pointer-events:none}
+.boutique-facade{position:relative;width:min(780px,88vw);padding:15px 15px 0;background:linear-gradient(115deg,#8c7040,#e5ce91 14%,#806333 30%,#d5bd80 52%,#73582e 75%,#d9c18a);box-shadow:0 32px 90px #0009,0 0 0 1px #f3dfad66;clip-path:polygon(2% 0,98% 0,100% 100%,0 100%)}
+.boutique-cornice{height:78px;background:linear-gradient(180deg,#211d16,#100f0d);display:flex;align-items:center;justify-content:center;gap:25px;color:#d9bd7b;border-bottom:2px solid #b89a5e;letter-spacing:5px}
+.boutique-cornice b{font:500 clamp(18px,3vw,29px) 'DM Sans',sans-serif;color:#f4e7c8;letter-spacing:5px}
+.boutique-cornice i{font-style:normal;color:#d5b56f}
+.boutique-cornice span{font-size:13px}
+.boutique-frame{height:clamp(270px,39vw,390px);display:grid;grid-template-columns:1fr 1.08fr 1fr;gap:10px;padding:10px;background:linear-gradient(90deg,#33291b,#c3a56b 50%,#33291b)}
+.boutique-showcase{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#6d5630,#211d16 68%);border:1px solid #d1b879;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#dfc17a}
+.boutique-showcase:after{content:"";position:absolute;inset:10px;border:1px solid #d7bd7a55;pointer-events:none}
+.boutique-showcase>span{font:clamp(28px,4vw,48px) 'Playfair Display',serif}
+.boutique-showcase small{font:8px 'DM Sans';letter-spacing:2px;color:#c3ad7e;margin-top:8px}
+.showcase-ring,.showcase-gem{font-size:62px;color:#e4c77f;text-shadow:0 0 28px #f3d58c77;margin-top:16px;transform:rotate(-18deg)}
+.boutique-entry{position:relative;overflow:hidden;background:#0b0907;border:2px solid #d8bd7c;display:flex;isolation:isolate;perspective:1200px}
+.door-interior{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#fff1c9 0%,#c49c4f 20%,#4d3517 52%,#080706 100%);display:grid;place-items:center}
+.door-light{width:65%;height:100%;background:linear-gradient(90deg,transparent,#fff4cf55,transparent);filter:blur(12px)}
+.door-leaf{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#211b12 0 17px,#302516 18px 20px,#17130e 21px 35px);border:2px solid #b99b5e;box-shadow:inset 0 0 0 7px #c4a76a22,inset 0 0 35px #000;display:grid;place-items:center;transform-style:preserve-3d;transition:transform 1.55s cubic-bezier(.72,0,.2,1);backface-visibility:visible}
+.door-left{left:0;transform-origin:left center;border-right:1px solid #d9bd7a}
+.door-right{right:0;transform-origin:right center;border-left:1px solid #d9bd7a}
+.door-mark{font:clamp(36px,5vw,62px) 'Playfair Display',serif;color:#d6b56d;text-shadow:0 2px 12px #000}
+.door-leaf i{position:absolute;top:52%;width:7px;height:7px;border-radius:50%;background:#e3c77e;box-shadow:0 0 10px #e3c77e}
+.door-left i{right:13px}.door-right i{left:13px}
+.door-threshold{position:absolute;z-index:3;bottom:0;left:0;right:0;height:7px;background:linear-gradient(90deg,#8b6b37,#f2d997,#8b6b37)}
+.opening .door-left{transform:rotateY(-108deg)}
+.opening .door-right{transform:rotateY(108deg)}
+.opening .boutique-facade{animation:facadeReveal 1.65s cubic-bezier(.7,0,.2,1) forwards}
+.opening .boutique-welcome{animation:welcomeOut .45s ease forwards}
+.boutique-welcome{text-align:center;margin-top:25px;position:relative;z-index:2}
+.boutique-welcome .intro-welcome{font-size:clamp(17px,2.2vw,23px);color:#f1e5ca;margin:0 0 5px}
+.boutique-welcome .intro-sign{margin:0;color:#b7a786}
+.boutique-welcome .intro-button{margin-top:18px;min-width:190px;justify-content:center}
+.intro-button:disabled{opacity:.75;cursor:wait}
+@keyframes facadeReveal{0%{transform:scale(1);opacity:1}65%{transform:scale(1.04);opacity:1}100%{transform:scale(1.14);opacity:0}}
+@keyframes welcomeOut{to{opacity:0;transform:translateY(-12px)}}
+@media(max-width:650px){.boutique-scene{padding:8px 0 50px}.boutique-facade{padding:8px 8px 0}.boutique-cornice{height:60px;gap:10px;letter-spacing:2px}.boutique-cornice b{font-size:17px;letter-spacing:2px}.boutique-frame{height:250px;grid-template-columns:.7fr 1.25fr .7fr;gap:5px;padding:6px}.boutique-showcase small{font-size:6px;letter-spacing:1px}.showcase-ring,.showcase-gem{font-size:35px}.door-leaf{background:repeating-linear-gradient(90deg,#211b12 0 10px,#302516 11px 12px,#17130e 13px 22px)}.boutique-welcome{margin-top:18px}.intro-bottom{bottom:16px}}
+@media(prefers-reduced-motion:reduce){.door-leaf,.opening .boutique-facade,.opening .boutique-welcome{transition:none!important;animation-duration:.01ms!important}}
