@@ -63,3 +63,5 @@
 @media(max-width:700px){.care-grid{grid-template-columns:1fr}.care-card{padding:24px}.care-card>p{min-height:0}.selection-panel{padding:22px 17px;margin-bottom:50px}.selection-summary{grid-template-columns:1fr}.selection-form{grid-template-columns:1fr}.selection-form label:first-child{grid-column:auto}.selection-form .gold-button{grid-column:auto;width:100%}}
 
 .care-price strong{font-size:19px;font-weight:600;color:#e5cb8d}.care-price>span{font-size:10px;color:#b7a57f}.care-previous-price{display:block;margin-top:6px;color:#a79b88;text-decoration:line-through;font-size:10px}
+
+.care-card.care-featured{border-color:#c6a45e;background:linear-gradient(155deg,#30291d 0%,#211e18 58%,#191815 100%);box-shadow:0 18px 55px #c6a45e22;transform:translateY(-7px)}.care-card.care-featured h3{color:#f3dfae}.care-card-top .care-best-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #b99750;background:#c6a45e20;color:#f0d99f;font-size:10px;letter-spacing:.7px}.care-best-sub{display:block;margin-top:7px;color:#e7c77e;font-size:10px;line-height:1.6}.care-card.care-featured .gold-button{box-shadow:0 8px 24px #c6a45e30}
