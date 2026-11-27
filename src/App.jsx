@@ -36,7 +36,7 @@ const photos = [
 function App(){
  const [lang,setLang]=useState('ar'), [entered,setEntered]=useState(false), [menu,setMenu]=useState(false), [active,setActive]=useState(0);
  const [selectedPackage,setSelectedPackage]=useState(-1), [selectedCare,setSelectedCare]=useState(-1), [showCareModal,setShowCareModal]=useState(false), [clientName,setClientName]=useState(''), [clientEmail,setClientEmail]=useState(''), [clientPhone,setClientPhone]=useState(''), [sending,setSending]=useState(false), [submitState,setSubmitState]=useState('');
- const [presentationMode,setPresentationMode]=useState(false), [assistantNeed,setAssistantNeed]=useState('balanced'), [previewDevice,setPreviewDevice]=useState('desktop'), [faqOpen,setFaqOpen]=useState(-1), [customAddons,setCustomAddons]=useState([]);
+ const [isPresentationMode,setPresentationMode]=useState(false), [assistantNeed,setAssistantNeed]=useState('balanced'), [previewDevice,setPreviewDevice]=useState('desktop'), [faqOpen,setFaqOpen]=useState(-1), [customAddons,setCustomAddons]=useState([]);
  const t=copy[lang], rtl=lang==='ar';
  useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=rtl?'rtl':'ltr';},[lang,rtl]);
  useEffect(()=>{const nodes=document.querySelectorAll('.section-pad');if(!('IntersectionObserver' in window))return;const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.08});nodes.forEach(node=>{node.classList.add('reveal-section');observer.observe(node);});return()=>observer.disconnect();},[]);
@@ -44,7 +44,7 @@ function App(){
  const money=n=>new Intl.NumberFormat(rtl?'ar-EG':'en-US').format(n);
  const packageNames=[t.starter,t.pro,t.elite];
  const submitSelection=async e=>{e.preventDefault();setSubmitState('');if(selectedPackage<0||selectedCare<0){setSubmitState('missing');return;}setSending(true);try{const res=await fetch('/api/package-selection',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:clientName,email:clientEmail,phone:clientPhone,language:lang,developmentPackage:packageNames[selectedPackage],developmentPrice:prices[selectedPackage],carePlan:t.carePlans[selectedCare].name,carePrice:carePrices[selectedCare],careBilling:t.careBilling[selectedCare],carePreviousPrice:previousCarePrices[selectedCare],careFeatures:t.carePlans[selectedCare].features})});if(!res.ok)throw new Error('Request failed');setSubmitState('success');}catch(err){setSubmitState('error');}finally{setSending(false);}};
- return <main className={(rtl?'app rtl':'app ltr')+(presentationMode?' presentation-mode':'')}>
+ return <main className={(rtl?'app rtl':'app ltr')+(isPresentationMode?' presentation-mode':'')}>
  {!entered && <div className="intro-screen">
    <div className="intro-grain"/><div className="intro-orbit orbit-one"/><div className="intro-orbit orbit-two"/>
    <div className="intro-content"><div className="monogram">M<span>G</span></div><div className="intro-line"/>
@@ -55,7 +55,7 @@ function App(){
  <header className="site-header">
   <a className="brand" href="#top" onClick={e=>{e.preventDefault();go('top')}}><span className="brand-mark">M<span>G</span></span><span className="brand-name">MAXIMO <b>GOLD</b></span></a>
   <nav className={menu?'nav open':'nav'}>{t.nav.map((n,i)=><button key={n} onClick={()=>go(['vision','experience','features','pricing'][i])}>{n}</button>)}</nav>
-  <div className="header-actions"><button className="presentation-toggle" onClick={()=>setPresentationMode(!presentationMode)}>{presentationMode?(rtl?"إنهاء العرض":"Exit presentation"):(rtl?"وضع العرض":"Presentation mode")}<Play size={14}/></button><button className="language" onClick={()=>setLang(rtl?'en':'ar')}><Globe2 size={15}/>{t.language}</button><button className="menu-toggle" onClick={()=>setMenu(!menu)} aria-label="Toggle menu">{menu?<X/>:<Menu/>}</button></div>
+  <div className="header-actions"><button className="presentation-toggle" onClick={()=>setPresentationMode(!isPresentationMode)}>{isPresentationMode?(rtl?"إنهاء العرض":"Exit presentation"):(rtl?"وضع العرض":"Presentation mode")}<Play size={14}/></button><button className="language" onClick={()=>setLang(rtl?'en':'ar')}><Globe2 size={15}/>{t.language}</button><button className="menu-toggle" onClick={()=>setMenu(!menu)} aria-label="Toggle menu">{menu?<X/>:<Menu/>}</button></div>
  </header>
  <section className="hero" id="top">
   <div className="hero-image"/><div className="hero-shade"/>
