@@ -45,31 +45,17 @@ function App(){
  const packageNames=[t.starter,t.pro,t.elite];
  const submitSelection=async e=>{e.preventDefault();setSubmitState('');if(selectedPackage<0||selectedCare<0){setSubmitState('missing');return;}setSending(true);try{const res=await fetch('/api/package-selection',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:clientName,email:clientEmail,phone:clientPhone,language:lang,developmentPackage:packageNames[selectedPackage],developmentPrice:prices[selectedPackage],carePlan:t.carePlans[selectedCare].name,carePrice:carePrices[selectedCare],careBilling:t.careBilling[selectedCare],carePreviousPrice:previousCarePrices[selectedCare],careFeatures:t.carePlans[selectedCare].features})});if(!res.ok)throw new Error('Request failed');setSubmitState('success');}catch(err){setSubmitState('error');}finally{setSending(false);}};
  return <main className={(rtl?'app rtl':'app ltr')+(isPresentationMode?' presentation-mode':'')}>
- {!entered && <div className={opening?'intro-screen opening':'intro-screen'}>
-   <div className="intro-grain"/>
-   <div className="boutique-scene">
-    <div className="boutique-glow"/>
-    <div className="boutique-facade real-storefront">
-     <div className="store-wood-wall"><div className="store-main-sign"><span className="store-crest">♛<b>M</b></span><strong>MAXIMO <i>GOLD</i></strong></div></div>
-     <div className="store-frieze"><span>✺</span><i/><span>❖</span><i/><span>✺</span><i/><span>❖</span><i/><span>✺</span></div>
-     <div className="store-pediment"><div className="pediment-crest">♛ M</div><strong>MAXIMO GOLD</strong></div>
-     <div className="store-alarm"><i/></div>
-     <div className="boutique-frame store-window-row">
-      <div className="boutique-showcase showcase-left"><span>♛</span><small>FINE JEWELLERY</small><div className="showcase-ring">◇</div><div className="store-case"><i/><i/><i/></div></div>
-      <div className="boutique-entry">
-       <div className="door-interior"><div className="door-light"/><div className="inside-chandelier">✧</div><span>WELCOME</span></div>
-       <div className="door-leaf door-left"><span className="door-mark">M</span><i/></div>
-       <div className="door-leaf door-right"><span className="door-mark">G</span><i/></div>
-       <div className="door-threshold"/>
-      </div>
-      <div className="boutique-showcase showcase-right"><span>✧</span><small>TIMELESS ELEGANCE</small><div className="showcase-gem">◇</div><div className="store-case"><i/><i/><i/></div></div>
-     </div>
-     <div className="store-walkway-roof"><i/><i/><i/><i/><i/><i/></div><div className="boutique-base"/>
+ {!entered && <div className={opening?'intro-screen photo-intro opening':'intro-screen photo-intro'}>
+   <div className="photo-intro-stage">
+    <img className="storefront-original" src="/maximo-storefront.webp" alt="MAXIMO GOLD original storefront" />
+    <div className="photo-doorway" aria-hidden="true">
+     <div className="photo-door photo-door-left"><span className="photo-door-handle"/></div>
+     <div className="photo-door photo-door-right"><span className="photo-door-handle"/></div>
     </div>
-    <div className="boutique-welcome">
-     <p className="intro-welcome">{t.intro}</p><p className="intro-sign">{t.introSub} <b>VELTRIX</b></p>
-     <button className="gold-button intro-button" onClick={()=>{if(!opening){setOpening(true);window.setTimeout(()=>setEntered(true),1650);}}} disabled={opening}>{opening?(rtl?'أهلاً بك…':'Welcome in…'):t.discover}<ArrowUpRight size={17}/></button>
-    </div>
+   </div>
+   <div className="photo-intro-welcome">
+    <p className="intro-welcome">{t.intro}</p><p className="intro-sign">{t.introSub} <b>VELTRIX</b></p>
+    <button className="gold-button intro-button" onClick={()=>{if(!opening){setOpening(true);window.setTimeout(()=>setEntered(true),1650);}}} disabled={opening}>{opening?(rtl?'أهلاً بك…':'Welcome in…'):t.discover}<ArrowUpRight size={17}/></button>
    </div>
    <span className="intro-bottom">A PRIVATE DIGITAL PROPOSAL · 2026</span>
   </div>}
