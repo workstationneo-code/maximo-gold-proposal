@@ -273,3 +273,33 @@
 .store-window-row .door-left i,.store-window-row .door-right i{width:5px;height:36px;border-radius:5px;background:linear-gradient(90deg,#76572a,#f4d88f,#8b6937);box-shadow:0 0 8px #f0d28a}
 .store-walkway-roof{height:15px;margin:0 -13px;display:flex;justify-content:space-around;background:repeating-linear-gradient(90deg,#9d9b92 0 3px,#c6c4bb 4px 8px,#77766f 9px 10px);border-top:3px solid #6e6b63;box-shadow:0 8px 12px #0008}.store-walkway-roof i{height:100%;width:1px;background:#55544e}
 @media(max-width:650px){.real-storefront{padding:0 7px 7px!important}.store-main-sign{gap:6px}.store-main-sign strong{letter-spacing:1px}.store-frieze{gap:4px;padding:0 3px}.store-frieze i{width:10px;height:10px}.store-pediment{min-width:145px;width:55%}.store-window-row{height:240px!important;gap:4px!important;padding:4px!important}.store-window-row .boutique-showcase{border-width:3px}.store-case{bottom:7px}.store-walkway-roof{margin:0 -7px}}
+
+
+/* Original generated MAXIMO GOLD storefront entrance */
+.photo-intro{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,22px);padding:clamp(12px,2.5vh,28px) 12px 46px;background:#100d09;overflow:hidden;perspective:1800px}
+.photo-intro:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#8b642b35,transparent 65%);pointer-events:none}
+.photo-intro-stage{position:relative;z-index:1;width:min(100%,calc((100vh - 145px)*1.7759));max-height:calc(100vh - 145px);aspect-ratio:1648/928;flex:none;box-shadow:0 28px 90px #000b,0 0 0 1px #c7a56855;transform-origin:50% 52%;transition:transform 1.5s cubic-bezier(.72,0,.2,1),opacity 1.35s ease}
+.storefront-original{display:block;width:100%;height:100%;object-fit:cover}
+.photo-doorway{position:absolute;left:34.3%;top:40.6%;width:31.2%;height:48.6%;perspective:1100px;transform-style:preserve-3d;pointer-events:none}
+.photo-door{position:absolute;top:0;width:50%;height:100%;border:1px solid #d8bd83;background:linear-gradient(115deg,#15120f66,#b9a77a20 45%,#09080655);backdrop-filter:blur(1.2px);box-shadow:inset 0 0 0 3px #f0d9a522,inset 0 0 25px #0005;transform-style:preserve-3d;transition:transform 1.45s cubic-bezier(.72,0,.2,1);backface-visibility:visible}
+.photo-door-left{left:0;transform-origin:left center;border-right:1px solid #f2d99a}
+.photo-door-right{right:0;transform-origin:right center;border-left:1px solid #f2d99a}
+.photo-door-handle{position:absolute;top:51%;width:5px;height:42px;border-radius:5px;background:linear-gradient(90deg,#80602d,#f7dfa0 45%,#9d783e);box-shadow:0 0 8px #f6d99588}
+.photo-door-left .photo-door-handle{right:9px}
+.photo-door-right .photo-door-handle{left:9px}
+.opening .photo-door-left{transform:rotateY(-112deg)}
+.opening .photo-door-right{transform:rotateY(112deg)}
+.opening .photo-intro-stage{transform:scale(1.18);opacity:0}
+.photo-intro-welcome{position:relative;z-index:2;text-align:center;color:#f1e5ca;flex:none}
+.photo-intro-welcome .intro-welcome{font-size:clamp(16px,2vw,22px);margin:0 0 3px}
+.photo-intro-welcome .intro-sign{margin:0;color:#b7a786;font-size:clamp(11px,1.2vw,14px)}
+.photo-intro-welcome .intro-button{margin-top:clamp(8px,1.5vh,16px);min-width:190px;justify-content:center}
+.photo-intro .intro-bottom{position:absolute;z-index:2;bottom:13px;left:0;right:0;text-align:center;color:#b7a786;font-size:9px;letter-spacing:2px}
+@media(max-width:650px){
+ .photo-intro{gap:14px;padding:12px 8px 45px}
+ .photo-intro-stage{width:min(100%,calc((100vh - 190px)*1.7759));max-height:calc(100vh - 190px)}
+ .photo-doorway{left:34.3%;top:40.6%;width:31.2%;height:48.6%}
+ .photo-door-handle{height:25px;width:4px}
+ .photo-intro-welcome .intro-button{margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){.photo-door,.photo-intro-stage{transition-duration:.01ms!important}}
