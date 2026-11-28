@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import storefrontImage from '../maximo-storefront.webp';
 import { ArrowUpRight, ArrowLeft, ArrowRight, Menu, X, Sparkles, Gem, ShoppingBag, LayoutDashboard, ShieldCheck, Globe2, Check, ChevronDown, Play, MessageCircle, Instagram, Clock3, Layers3, TrendingUp, PackageCheck, CreditCard, Search, Heart, Star } from 'lucide-react';
 
 const copy = {
@@ -35,7 +34,7 @@ const photos = [
  'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85'
 ];
 function App(){
- const [lang,setLang]=useState('ar'), [entered,setEntered]=useState(false), [opening,setOpening]=useState(false), [menu,setMenu]=useState(false), [active,setActive]=useState(0);
+ const [lang,setLang]=useState('ar'), [menu,setMenu]=useState(false), [active,setActive]=useState(0);
  const [selectedPackage,setSelectedPackage]=useState(-1), [selectedCare,setSelectedCare]=useState(-1), [showCareModal,setShowCareModal]=useState(false), [clientName,setClientName]=useState(''), [clientEmail,setClientEmail]=useState(''), [clientPhone,setClientPhone]=useState(''), [sending,setSending]=useState(false), [submitState,setSubmitState]=useState('');
  const [isPresentationMode,setPresentationMode]=useState(false), [assistantNeed,setAssistantNeed]=useState('balanced'), [previewDevice,setPreviewDevice]=useState('desktop'), [faqOpen,setFaqOpen]=useState(-1), [customAddons,setCustomAddons]=useState([]);
  const t=copy[lang], rtl=lang==='ar';
@@ -46,20 +45,6 @@ function App(){
  const packageNames=[t.starter,t.pro,t.elite];
  const submitSelection=async e=>{e.preventDefault();setSubmitState('');if(selectedPackage<0||selectedCare<0){setSubmitState('missing');return;}setSending(true);try{const res=await fetch('/api/package-selection',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:clientName,email:clientEmail,phone:clientPhone,language:lang,developmentPackage:packageNames[selectedPackage],developmentPrice:prices[selectedPackage],carePlan:t.carePlans[selectedCare].name,carePrice:carePrices[selectedCare],careBilling:t.careBilling[selectedCare],carePreviousPrice:previousCarePrices[selectedCare],careFeatures:t.carePlans[selectedCare].features})});if(!res.ok)throw new Error('Request failed');setSubmitState('success');}catch(err){setSubmitState('error');}finally{setSending(false);}};
  return <main className={(rtl?'app rtl':'app ltr')+(isPresentationMode?' presentation-mode':'')}>
- {!entered && <div className={opening?'intro-screen photo-intro opening':'intro-screen photo-intro'}>
-   <div className="photo-intro-stage">
-    <img className="storefront-original" src={storefrontImage} alt="MAXIMO GOLD original storefront" />
-    <div className="photo-doorway" aria-hidden="true">
-     <div className="photo-door photo-door-left"><span className="photo-door-handle"/></div>
-     <div className="photo-door photo-door-right"><span className="photo-door-handle"/></div>
-    </div>
-   </div>
-   <div className="photo-intro-welcome">
-    <p className="intro-welcome">{t.intro}</p><p className="intro-sign">{t.introSub} <b>VELTRIX</b></p>
-    <button className="gold-button intro-button" onClick={()=>{if(!opening){setOpening(true);window.setTimeout(()=>setEntered(true),1650);}}} disabled={opening}>{opening?(rtl?'أهلاً بك…':'Welcome in…'):t.discover}<ArrowUpRight size={17}/></button>
-   </div>
-   <span className="intro-bottom">A PRIVATE DIGITAL PROPOSAL · 2026</span>
-  </div>}
  <header className="site-header">
   <a className="brand" href="#top" onClick={e=>{e.preventDefault();go('top')}}><span className="brand-mark">M<span>G</span></span><span className="brand-name">MAXIMO <b>GOLD</b></span></a>
   <nav className={menu?'nav open':'nav'}>{t.nav.map((n,i)=><button key={n} onClick={()=>go(['vision','experience','features','pricing'][i])}>{n}</button>)}</nav>
