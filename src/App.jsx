@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import storefrontImage from '../maximo-storefront.webp';
 import { ArrowUpRight, ArrowLeft, ArrowRight, Menu, X, Sparkles, Gem, ShoppingBag, LayoutDashboard, ShieldCheck, Globe2, Check, ChevronDown, Play, MessageCircle, Instagram, Clock3, Layers3, TrendingUp, PackageCheck, CreditCard, Search, Heart, Star } from 'lucide-react';
 
 const copy = {
@@ -47,7 +48,7 @@ function App(){
  return <main className={(rtl?'app rtl':'app ltr')+(isPresentationMode?' presentation-mode':'')}>
  {!entered && <div className={opening?'intro-screen photo-intro opening':'intro-screen photo-intro'}>
    <div className="photo-intro-stage">
-    <img className="storefront-original" src="/maximo-storefront.webp" alt="MAXIMO GOLD original storefront" />
+    <img className="storefront-original" src={storefrontImage} alt="MAXIMO GOLD original storefront" />
     <div className="photo-doorway" aria-hidden="true">
      <div className="photo-door photo-door-left"><span className="photo-door-handle"/></div>
      <div className="photo-door photo-door-right"><span className="photo-door-handle"/></div>
