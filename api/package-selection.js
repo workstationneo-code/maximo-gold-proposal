@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 const OWNER_EMAIL = process.env.NOTIFICATION_EMAIL || "work.station.neo@gmail.com";
 const SENDER_EMAIL = process.env.BREVO_SENDER_EMAIL || "work.station.neo@gmail.com";
 
@@ -26,6 +28,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "A valid client email is required." });
   }
 
+  const enquiryId = randomUUID();
   const safeName = escapeHtml(name.trim());
   const safeEmail = escapeHtml(email.trim());
   const safePhone = escapeHtml(phone.trim());
@@ -84,7 +87,39 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: "The notification email could not be sent." });
     }
 
-    return res.status(200).json({ success: true });
+    let clientflowSynced = false;
+    const webhookSecret = process.env.CLIENTFLOW_WEBHOOK_SECRET;
+    if (webhookSecret) {
+      try {
+        const syncResponse = await fetch(process.env.CLIENTFLOW_WEBHOOK_URL || "https://clientflow-crm-workstationneo-5718.vercel.app/api/enquiries", {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-clientflow-webhook-secret": webhookSecret },
+          body: JSON.stringify({
+            source_name: "Maximo Gold",
+            source_external_id: enquiryId,
+            contact_name: name.trim(),
+            email: email.trim(),
+            phone: phone.trim(),
+            company_name: "MAXIMO GOLD",
+            message: [
+              "Website package: " + developmentPackage + " (EGP " + developmentPrice + ")",
+              "Care plan: " + carePlan + " (EGP " + carePrice + " / " + (careBilling || "as agreed") + ")",
+              "Language: " + (language || "unknown")
+            ].join("\n")
+          }),
+          cache: "no-store",
+          signal: AbortSignal.timeout(8000)
+        });
+        clientflowSynced = syncResponse.ok;
+        if (!syncResponse.ok) console.error("Maximo Gold Clientflow sync failed:", syncResponse.status, await syncResponse.text());
+      } catch (syncError) {
+        console.error("Maximo Gold Clientflow sync request failed:", syncError);
+      }
+    } else {
+      console.warn("Maximo Gold Clientflow sync is not configured: CLIENTFLOW_WEBHOOK_SECRET is missing.");
+    }
+
+    return res.status(200).json({ success: true, clientflowSynced });
   } catch (error) {
     console.error("Package notification error:", error);
     return res.status(500).json({ error: "Unable to send package notification." });
