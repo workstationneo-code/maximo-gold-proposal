@@ -16,10 +16,6 @@ export default async function handler(req, res) {
   }
 
   const apiKey = process.env.BREVO_API_KEY;
-  if (!apiKey) {
-    return res.status(503).json({ error: "Email notifications are not configured yet." });
-  }
-
   const { name, email, phone, developmentPackage, developmentPrice, carePlan, carePrice, careBilling, carePreviousPrice, careFeatures, language } = req.body || {};
   if (![name, email, phone, developmentPackage, carePlan].every((value) => typeof value === "string" && value.trim())) {
     return res.status(400).json({ error: "Please complete all required fields and choose both packages." });
@@ -64,64 +60,63 @@ export default async function handler(req, res) {
       <div style="padding:16px;text-align:center;font-size:11px;color:#867b68">Automated notification from the MAXIMO GOLD proposal website.</div>
     </div>`;
 
-  try {
-    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
-      method: "POST",
-      headers: {
-        "accept": "application/json",
-        "api-key": apiKey,
-        "content-type": "application/json"
-      },
-      body: JSON.stringify({
-        sender: { name: "VELTRIX", email: SENDER_EMAIL },
-        to: [{ email: OWNER_EMAIL, name: "VELTRIX" }],
-        replyTo: { email: email.trim(), name: name.trim() },
-        subject: "MAXIMO GOLD — New package selection from " + name.trim(),
-        htmlContent
-      })
-    });
-
-    if (!response.ok) {
-      const details = await response.text();
-      console.error("Brevo send failed:", response.status, details);
-      return res.status(502).json({ error: "The notification email could not be sent." });
+  let emailSent = false;
+  if (apiKey) {
+    try {
+      const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: { "accept": "application/json", "api-key": apiKey, "content-type": "application/json" },
+        body: JSON.stringify({
+          sender: { name: "VELTRIX", email: SENDER_EMAIL },
+          to: [{ email: OWNER_EMAIL, name: "VELTRIX" }],
+          replyTo: { email: email.trim(), name: name.trim() },
+          subject: "MAXIMO GOLD — New package selection from " + name.trim(),
+          htmlContent
+        })
+      });
+      emailSent = response.ok;
+      if (!response.ok) console.error("Brevo send failed:", response.status, (await response.text()).slice(0, 500));
+    } catch (emailError) {
+      console.error("Brevo notification request failed:", emailError);
     }
-
-    let clientflowSynced = false;
-    const webhookSecret = process.env.CLIENTFLOW_WEBHOOK_SECRET;
-    if (webhookSecret) {
-      try {
-        const syncResponse = await fetch(process.env.CLIENTFLOW_WEBHOOK_URL || "https://clientflow-crm-workstationneo-5718.vercel.app/api/enquiries", {
-          method: "POST",
-          headers: { "content-type": "application/json", "x-clientflow-webhook-secret": webhookSecret },
-          body: JSON.stringify({
-            source_name: "Maximo Gold",
-            source_external_id: enquiryId,
-            contact_name: name.trim(),
-            email: email.trim(),
-            phone: phone.trim(),
-            company_name: "MAXIMO GOLD",
-            message: [
-              "Website package: " + developmentPackage + " (EGP " + developmentPrice + ")",
-              "Care plan: " + carePlan + " (EGP " + carePrice + " / " + (careBilling || "as agreed") + ")",
-              "Language: " + (language || "unknown")
-            ].join("\n")
-          }),
-          cache: "no-store",
-          signal: AbortSignal.timeout(8000)
-        });
-        clientflowSynced = syncResponse.ok;
-        if (!syncResponse.ok) console.error("Maximo Gold Clientflow sync failed:", syncResponse.status, await syncResponse.text());
-      } catch (syncError) {
-        console.error("Maximo Gold Clientflow sync request failed:", syncError);
-      }
-    } else {
-      console.warn("Maximo Gold Clientflow sync is not configured: CLIENTFLOW_WEBHOOK_SECRET is missing.");
-    }
-
-    return res.status(200).json({ success: true, clientflowSynced });
-  } catch (error) {
-    console.error("Package notification error:", error);
-    return res.status(500).json({ error: "Unable to send package notification." });
+  } else {
+    console.warn("Maximo Gold email notification is not configured: BREVO_API_KEY is missing.");
   }
+
+  let clientflowSynced = false;
+  const webhookSecret = process.env.CLIENTFLOW_WEBHOOK_SECRET;
+  if (webhookSecret) {
+    try {
+      const syncResponse = await fetch(process.env.CLIENTFLOW_WEBHOOK_URL || "https://clientflow-crm-workstationneo-5718.vercel.app/api/enquiries", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-clientflow-webhook-secret": webhookSecret },
+        body: JSON.stringify({
+          source_name: "Maximo Gold",
+          source_external_id: enquiryId,
+          contact_name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          company_name: "MAXIMO GOLD",
+          message: [
+            "Website package: " + developmentPackage + " (EGP " + developmentPrice + ")",
+            "Care plan: " + carePlan + " (EGP " + carePrice + " / " + (careBilling || "as agreed") + ")",
+            "Language: " + (language || "unknown")
+          ].join("\n")
+        }),
+        cache: "no-store",
+        signal: AbortSignal.timeout(8000)
+      });
+      clientflowSynced = syncResponse.ok;
+      if (!syncResponse.ok) console.error("Maximo Gold Clientflow sync failed:", syncResponse.status, (await syncResponse.text()).slice(0, 500));
+    } catch (syncError) {
+      console.error("Maximo Gold Clientflow sync request failed:", syncError);
+    }
+  } else {
+    console.warn("Maximo Gold Clientflow sync is not configured: CLIENTFLOW_WEBHOOK_SECRET is missing.");
+  }
+
+  if (!emailSent && !clientflowSynced) {
+    return res.status(502).json({ error: "The selection could not be delivered. Please try again." });
+  }
+  return res.status(200).json({ success: true, emailSent, clientflowSynced });
 }
