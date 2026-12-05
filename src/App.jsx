@@ -34,6 +34,7 @@ const photos = [
  'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85'
 ];
 function App(){
+ const [entranceOpen,setEntranceOpen]=useState(true), [entranceOpening,setEntranceOpening]=useState(false);
  const [lang,setLang]=useState('ar'), [menu,setMenu]=useState(false), [active,setActive]=useState(0);
  const [selectedPackage,setSelectedPackage]=useState(-1), [selectedCare,setSelectedCare]=useState(-1), [showCareModal,setShowCareModal]=useState(false), [clientName,setClientName]=useState(''), [clientEmail,setClientEmail]=useState(''), [clientPhone,setClientPhone]=useState(''), [sending,setSending]=useState(false), [submitState,setSubmitState]=useState('');
  const [isPresentationMode,setPresentationMode]=useState(false), [assistantNeed,setAssistantNeed]=useState('balanced'), [previewDevice,setPreviewDevice]=useState('desktop'), [faqOpen,setFaqOpen]=useState(-1), [customAddons,setCustomAddons]=useState([]);
