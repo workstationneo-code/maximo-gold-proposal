@@ -46,6 +46,17 @@ function App(){
  const packageNames=[t.starter,t.pro,t.elite];
  const submitSelection=async e=>{e.preventDefault();setSubmitState('');if(selectedPackage<0||selectedCare<0){setSubmitState('missing');return;}setSending(true);try{const res=await fetch('/api/package-selection',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:clientName,email:clientEmail,phone:clientPhone,language:lang,developmentPackage:packageNames[selectedPackage],developmentPrice:prices[selectedPackage],carePlan:t.carePlans[selectedCare].name,carePrice:carePrices[selectedCare],careBilling:t.careBilling[selectedCare],carePreviousPrice:previousCarePrices[selectedCare],careFeatures:t.carePlans[selectedCare].features})});if(!res.ok)throw new Error('Request failed');const result=await res.json();setSubmitState(result.clientflowSynced?'success':'sync-pending');}catch(err){setSubmitState('error');}finally{setSending(false);}};
  return <main className={(rtl?'app rtl':'app ltr')+(isPresentationMode?' presentation-mode':'')}>
+ {entranceOpen&&<section className={'entrance-screen'+(entranceOpening?' entrance-opening':'')} aria-label="MAXIMO GOLD entrance">
+  <div className="entrance-photo" role="img" aria-label="MAXIMO GOLD storefront"/>
+  <div className="entrance-vignette"/>
+  <div className="entrance-topline"><span className="entrance-crest">♛<b>M</b></span><span>MAXIMO GOLD</span><small>{rtl?'تجربة فاخرة تبدأ من هنا':'A MORE PERSONAL KIND OF LUXURY'}</small></div>
+  <div className="entrance-caption"><span>{rtl?'أهلاً وسهلاً أستاذ مايكل سامي':'WELCOME TO'}</span><h1>MAXIMO GOLD</h1><p>{rtl?'اكتشفوا عالمنا من الذهب والمجوهرات':'DISCOVER OUR WORLD OF GOLD & JEWELLERY'}</p>
+   <button type="button" className="entrance-open-button" onClick={()=>setEntranceOpening(true)} disabled={entranceOpening}>{rtl?'ادخل إلى عالمنا':'ENTER THE EXPERIENCE'} <ArrowUpRight size={17}/></button>
+  </div>
+  <div className="entrance-glass entrance-glass-left" onTransitionEnd={e=>{if(entranceOpening&&e.propertyName==='transform')setEntranceOpen(false)}}><span className="glass-handle"/></div>
+  <div className="entrance-glass entrance-glass-right"><span className="glass-handle"/></div>
+  <div className="entrance-bottomline"><span>MAXIMO GOLD · EST. 2026</span><span>{rtl?'مرحباً بكم':'A DOORWAY TO SOMETHING TIMELESS'}</span></div>
+ </section>}
  <header className="site-header">
   <a className="brand" href="#top" onClick={e=>{e.preventDefault();go('top')}}><span className="brand-mark">M<span>G</span></span><span className="brand-name">MAXIMO <b>GOLD</b></span></a>
   <nav className={menu?'nav open':'nav'}>{t.nav.map((n,i)=><button key={n} onClick={()=>go(['vision','experience','features','pricing'][i])}>{n}</button>)}</nav>
