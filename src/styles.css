@@ -273,3 +273,29 @@
 .store-window-row .door-left i,.store-window-row .door-right i{width:5px;height:36px;border-radius:5px;background:linear-gradient(90deg,#76572a,#f4d88f,#8b6937);box-shadow:0 0 8px #f0d28a}
 .store-walkway-roof{height:15px;margin:0 -13px;display:flex;justify-content:space-around;background:repeating-linear-gradient(90deg,#9d9b92 0 3px,#c6c4bb 4px 8px,#77766f 9px 10px);border-top:3px solid #6e6b63;box-shadow:0 8px 12px #0008}.store-walkway-roof i{height:100%;width:1px;background:#55544e}
 @media(max-width:650px){.real-storefront{padding:0 7px 7px!important}.store-main-sign{gap:6px}.store-main-sign strong{letter-spacing:1px}.store-frieze{gap:4px;padding:0 3px}.store-frieze i{width:10px;height:10px}.store-pediment{min-width:145px;width:55%}.store-window-row{height:240px!important;gap:4px!important;padding:4px!important}.store-window-row .boutique-showcase{border-width:3px}.store-case{bottom:7px}.store-walkway-roof{margin:0 -7px}}
+
+
+/* Cinematic MAXIMO GOLD glass-door landing entrance */
+.entrance-screen{position:fixed;inset:0;z-index:1000;overflow:hidden;display:grid;place-items:center;background:#090806;color:#f8ecd0;isolation:isolate}
+.entrance-photo{position:absolute;inset:0;background-image:url('/maximo-storefront.jpeg');background-size:cover;background-position:center 47%;transform:scale(1.025);filter:saturate(.78) contrast(1.05);transition:transform 2s cubic-bezier(.2,.7,.2,1)}
+.entrance-vignette{position:absolute;inset:0;background:linear-gradient(180deg,#090806a8 0%,#09080635 34%,#0908068c 100%),linear-gradient(90deg,#09080655,transparent 22%,transparent 78%,#09080655);pointer-events:none}
+.entrance-topline{position:absolute;z-index:4;top:clamp(20px,4vw,48px);left:clamp(22px,5vw,76px);right:clamp(22px,5vw,76px);display:flex;align-items:center;gap:14px;font:500 clamp(15px,2vw,23px) 'Playfair Display',serif;letter-spacing:3px;text-shadow:0 2px 12px #000}
+.entrance-crest{width:45px;height:45px;display:grid;place-items:center;position:relative;color:#d7b86e;font-size:29px}.entrance-crest b{position:absolute;top:17px;font:700 15px 'Playfair Display';color:#fff0c5}
+.entrance-topline small{margin-inline-start:auto;font:9px 'DM Sans','Cairo';letter-spacing:2px;color:#f3dfb5}
+.entrance-caption{position:relative;z-index:5;text-align:center;padding:24px;max-width:850px;text-shadow:0 3px 18px #000}
+.entrance-caption>span{font-size:clamp(12px,1.4vw,17px);letter-spacing:4px;color:#f0d49a}
+.entrance-caption h1{margin:12px 0 7px;font:500 clamp(42px,8.5vw,105px)/.98 'Playfair Display',serif;letter-spacing:clamp(1px,.55vw,7px);color:#f6e3bd;text-shadow:0 2px 2px #5b3e15,0 8px 35px #000}
+.entrance-caption p{font:10px 'DM Sans','Cairo';letter-spacing:clamp(2px,.45vw,5px);color:#fff0d2}
+.entrance-open-button{margin-top:27px;display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:52px;padding:0 27px;border:1px solid #e3c77f;background:#17130dba;color:#f6e6c4;font:600 10px 'DM Sans','Cairo';letter-spacing:2px;cursor:pointer;backdrop-filter:blur(10px);transition:background .25s,color .25s,transform .25s}
+.entrance-open-button:hover{background:#d9bd7b;color:#17130d;transform:translateY(-2px)}.entrance-open-button:disabled{opacity:.7;cursor:wait}
+.entrance-glass{position:absolute;z-index:3;top:0;bottom:0;width:50.5%;background:linear-gradient(105deg,#ffffff12 0%,#ffffff04 23%,#ffffff20 49%,#ffffff05 71%,#ffffff12 100%);border:1px solid #f8e8c766;box-shadow:inset 0 0 70px #ffffff12,0 0 25px #0007;backdrop-filter:blur(1.5px);transition:transform 1.7s cubic-bezier(.72,0,.2,1),opacity 1.5s ease;pointer-events:none}
+.entrance-glass:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 18%,#ffffff22 19%,transparent 20%,transparent 69%,#ffffff15 70%,transparent 71%);opacity:.8}
+.entrance-glass-left{left:0;transform-origin:left center;border-inline-end:2px solid #e2c78399}
+.entrance-glass-right{right:0;transform-origin:right center;border-inline-start:2px solid #e2c78399}
+.glass-handle{position:absolute;top:48%;width:7px;height:86px;border-radius:5px;background:linear-gradient(90deg,#71562b,#f1d58e 45%,#8d6c35);box-shadow:0 0 15px #e4c57b88}
+.entrance-glass-left .glass-handle{right:22px}.entrance-glass-right .glass-handle{left:22px}
+.entrance-bottomline{position:absolute;z-index:4;bottom:clamp(18px,4vw,40px);left:clamp(22px,5vw,76px);right:clamp(22px,5vw,76px);display:flex;justify-content:space-between;gap:15px;color:#f0dfbd;font:8px 'DM Sans','Cairo';letter-spacing:2px;text-shadow:0 2px 8px #000}
+.entrance-opening .entrance-glass-left{transform:perspective(1300px) rotateY(-108deg);opacity:.3}.entrance-opening .entrance-glass-right{transform:perspective(1300px) rotateY(108deg);opacity:.3}
+.entrance-opening .entrance-photo{transform:scale(1.16)}.entrance-opening .entrance-caption,.entrance-opening .entrance-topline,.entrance-opening .entrance-bottomline{opacity:0;transition:opacity .35s ease}
+@media(max-width:650px){.entrance-photo{background-position:center center}.entrance-topline{top:20px;left:18px;right:18px;gap:9px;letter-spacing:2px}.entrance-topline small{font-size:7px;letter-spacing:1px}.entrance-crest{width:34px;height:38px;font-size:24px}.entrance-crest b{top:14px;font-size:12px}.entrance-caption{padding:18px}.entrance-caption h1{font-size:clamp(39px,12vw,65px);letter-spacing:1px}.entrance-caption p{font-size:8px;letter-spacing:2px;line-height:1.8}.entrance-open-button{min-height:49px;padding:0 19px;font-size:9px}.entrance-bottomline{left:17px;right:17px;bottom:17px;font-size:6px;letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){.entrance-glass,.entrance-photo,.entrance-caption,.entrance-topline,.entrance-bottomline{transition-duration:.01ms!important}}
